@@ -1,0 +1,7 @@
+databaseChangeLog:
+  - includeAll:
+      path: db/changelog/changeSets/
+#  - include:
+#      - file: db/changelog/changesets/db.changelog-yaml-adv.yaml
+#  - include:
+#      - file: db/changelog/changesets/db.changelog-yaml-toys.yaml

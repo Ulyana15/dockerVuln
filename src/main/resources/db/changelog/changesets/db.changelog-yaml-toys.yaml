@@ -1,0 +1,51 @@
+databaseChangeLog:
+  - changeSet:
+      runOrder: last
+      id: 2022-06-04 create toys table
+      author: Mikhail Cherepanov
+      changes:
+        - createTable:
+            tableName: toys
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: created
+                  type: timestamp
+#                  defaultValueComputed: 'CURRENT_TIMESTAMP'
+                  constraints:
+                    nullable: false
+              - column:
+                  name: sailed
+                  type: timestamp
+              - column:
+                  name: name
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: manufacture
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: male
+                  type: varchar(128)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: condition
+                  type: varchar(128)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: advert_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_toy_advert
+                    references: adverts(id)

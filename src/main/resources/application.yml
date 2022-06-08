@@ -1,0 +1,25 @@
+
+spring:
+  profiles:
+    active: local
+  main:
+    allow-circular-references: true
+  datasource:
+    url: jdbc:postgresql://localhost:5432/core
+    username: root
+    password: root
+    driver-class-name: org.postgresql.Driver
+  cache:
+    type: redis
+graphql:
+  packages: io.toys.catalog
+  playground:
+    enabled: false
+
+
+keycloak:
+  auth-server-url: http://localhost:8081/auth/
+  realm: ToysApp
+  resource: login-app
+  principal-attribute: preferred_username
+  public-client: true

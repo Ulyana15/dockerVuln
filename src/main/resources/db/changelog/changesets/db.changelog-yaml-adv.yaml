@@ -1,0 +1,41 @@
+databaseChangeLog:
+  - changeSet:
+      id: 2022-06-05 create adverts table
+      author: Mikhail Cherepanov
+      changes:
+        - createTable:
+            tableName: adverts
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: created
+                  type: timestamp
+#                  defaultValueComputed: 'CURRENT_TIMESTAMP'
+                  constraints:
+                    nullable: false
+              - column:
+                  name: sailed
+                  type: timestamp
+                  constraints:
+                    nullable: true
+              - column:
+                  name: title
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: description
+                  type: varchar(2048)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: type
+                  type: varchar(48)
+                  constraints:
+                    nullable: false
+
