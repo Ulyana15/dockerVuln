@@ -1,6 +1,6 @@
 databaseChangeLog:
   - includeAll:
-      path: db/changelog/changeSets/
+      path: db/changelog/sets/
 #  - include:
 #      - file: db/changelog/changesets/db.changelog-yaml-adv.yaml
 #  - include:
