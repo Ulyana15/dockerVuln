@@ -7,7 +7,7 @@ services:
     image: catalog
     environment:
       DB_HOST: pg-test
-      GRAPHQL_PLAYGROUND_ENABLED: true
+      GRAPHQL_PLAYGROUND_ENABLED: "true"
     ports:
       - "9000:8080"
     depends_on:

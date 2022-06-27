@@ -26,9 +26,12 @@ repositories {
 dependencies {
     val springBootVersion = "2.7.0"
     implementation("org.springframework.boot:spring-boot-starter-actuator:$springBootVersion")
-    implementation("org.springframework.boot:spring-boot-starter-data-jpa:$springBootVersion")
+//    implementation("org.springframework.boot:spring-boot-starter-data-jpa:$springBootVersion")
 //    implementation("org.springframework.boot:spring-boot-starter-security:$springBootVersion")
 //    implementation("org.keycloak:keycloak-spring-boot-starter:18.0.0")
+    //ibatis
+    implementation("org.mybatis:mybatis:3.5.9")
+
     //kafka
     implementation("org.springframework.kafka:spring-kafka:2.8.6")
 

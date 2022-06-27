@@ -1,5 +1,7 @@
 
 spring:
+  jpa:
+    show-sql: true
   kafka:
     consumer:
       group-id: 100
@@ -18,7 +20,7 @@ spring:
 graphql:
   packages: io.toys.catalog
   playground:
-    enabled: false
+    enabled: true
 
 
 #keycloak:

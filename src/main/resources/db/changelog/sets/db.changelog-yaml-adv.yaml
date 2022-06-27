@@ -38,4 +38,10 @@ databaseChangeLog:
                   type: varchar(48)
                   constraints:
                     nullable: false
-
+              - column:
+                  name: category_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_advert_category
+                    references: categories(id)
