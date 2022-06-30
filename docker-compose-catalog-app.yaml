@@ -1,23 +1,23 @@
 version: '3.9'
 services:
-  catalog:
-    build:
-      dockerfile: DockerFile
-      context: .
-    image: catalog
-    environment:
-      DB_HOST: pg-test
-      GRAPHQL_PLAYGROUND_ENABLED: "true"
-    ports:
-      - "9000:8080"
-    depends_on:
-      - postgres
-      - redis
-    networks:
-      local:
-      backend:
-        aliases:
-          - catalog-test
+#  catalog:
+#    build:
+#      dockerfile: DockerFile
+#      context: .
+#    image: catalog
+#    environment:
+#      DB_HOST: pg-test
+#      GRAPHQL_PLAYGROUND_ENABLED: "true"
+#    ports:
+#      - "9000:8080"
+#    depends_on:
+#      - postgres
+#      - redis
+#    networks:
+#      local:
+#      backend:
+#        aliases:
+#          - catalog-test
   postgres:
     image: "postgres:13.1-alpine"
     environment:

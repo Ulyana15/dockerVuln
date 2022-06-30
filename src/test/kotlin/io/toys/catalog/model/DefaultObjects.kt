@@ -2,9 +2,19 @@ package io.toys.catalog.model
 
 import io.toys.catalog.model.enums.ConditionType
 import io.toys.catalog.model.enums.Male
+import io.toys.catalog.model.pojo.Category
 import io.toys.catalog.model.pojo.Toy
 
 object DefaultObjects {
+
+    val categories = mutableListOf(
+        Category(
+            title = "Cars"
+        ),
+        Category(
+            title = "Other"
+        )
+    )
     val toys = mutableListOf(
         Toy(
             name = "Pickup car",

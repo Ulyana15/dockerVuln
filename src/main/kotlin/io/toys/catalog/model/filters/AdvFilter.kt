@@ -1,3 +1,4 @@
+/*
 package io.toys.catalog.model.filters
 
 import io.toys.catalog.model.enums.AdvertType
@@ -39,4 +40,4 @@ data class AdvFilter(
             ), matcher
         )
     }
-}
+}*/

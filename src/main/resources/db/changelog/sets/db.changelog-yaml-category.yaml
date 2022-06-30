@@ -9,12 +9,15 @@ databaseChangeLog:
               - column:
                   name: id
                   type: UUID
+                  defaultValueComputed: gen_random_uuid()
                   constraints:
                     primaryKey: true
                     nullable: false
+                    unique: true
               - column:
                   name: created
                   type: timestamp
+                  defaultValueComputed: now()
                   constraints:
                     nullable: false
               - column:

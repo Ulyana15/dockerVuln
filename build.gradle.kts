@@ -30,7 +30,8 @@ dependencies {
 //    implementation("org.springframework.boot:spring-boot-starter-security:$springBootVersion")
 //    implementation("org.keycloak:keycloak-spring-boot-starter:18.0.0")
     //ibatis
-    implementation("org.mybatis:mybatis:3.5.9")
+    implementation("org.mybatis.spring.boot:mybatis-spring-boot-starter:2.2.2")
+
 
     //kafka
     implementation("org.springframework.kafka:spring-kafka:2.8.6")

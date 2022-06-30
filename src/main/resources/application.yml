@@ -1,7 +1,5 @@
 
 spring:
-  jpa:
-    show-sql: true
   kafka:
     consumer:
       group-id: 100

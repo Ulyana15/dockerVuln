@@ -1,13 +1,13 @@
 package io.toys.catalog.servise
 
+import io.toys.catalog.dao.CategoryMapper
 import io.toys.catalog.model.pojo.Category
-import io.toys.catalog.repository.CategoryRepository
 import org.springframework.stereotype.Service
 
 @Service
 class CategoryService(
-    private val repository: CategoryRepository
+    private val mapper: CategoryMapper
 ) {
 
-    fun addCategory(category: Category): Category = repository.save(category)
+    fun addCategory(category: Category) = mapper.add(category)
 }

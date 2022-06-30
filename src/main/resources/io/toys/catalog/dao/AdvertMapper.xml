@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="io.toys.catalog.dao.AdvertMapper">
+
+    <resultMap id="list" type="io.toys.catalog.model.pojo.Advert">
+        <id property="id" column="id" typeHandler="io.toys.catalog.utils.UUIDTypeHandler"/>
+        <result property="title" column="title"/>
+        <result property="created" column="created"/>
+        <result property="deleted" column="deleted"/>
+    </resultMap>
+
+    <select id="getListByFilter" resultMap="list" parameterType="map">
+        SELECT
+            a.id,
+            a.title,
+            a.created,
+            a.deleted
+        FROM adverts a
+    </select>
+</mapper>
