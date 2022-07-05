@@ -1,6 +1,6 @@
 package io.toys.catalog.servise
 
-import io.toys.catalog.dao.AdvertMapper
+import io.toys.catalog.mapper.AdvertMapper
 import io.toys.catalog.model.pojo.Advert
 import org.springframework.stereotype.Service
 

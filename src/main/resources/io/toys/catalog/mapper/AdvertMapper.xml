@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="io.toys.catalog.dao.AdvertMapper">
+<mapper namespace="io.toys.catalog.mapper.AdvertMapper">
 
     <resultMap id="list" type="io.toys.catalog.model.pojo.Advert">
         <id property="id" column="id" typeHandler="io.toys.catalog.utils.UUIDTypeHandler"/>
@@ -17,4 +17,10 @@
             a.deleted
         FROM adverts a
     </select>
+
+    <insert id="addAdvert" useGeneratedKeys="true" keyColumn="id" keyProperty="id">
+        INSERT INTO adverts (id, title, description, type) VALUES (gen_random_uuid(), #{title}, #{description}, #{type})
+    </insert>
+
 </mapper>
+

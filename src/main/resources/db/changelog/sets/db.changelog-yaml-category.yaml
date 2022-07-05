@@ -21,6 +21,11 @@ databaseChangeLog:
                   constraints:
                     nullable: false
               - column:
+                  name: deleted
+                  type: timestamp
+                  constraints:
+                    nullable: true
+              - column:
                   name: title
                   type: varchar(255)
                   constraints:
