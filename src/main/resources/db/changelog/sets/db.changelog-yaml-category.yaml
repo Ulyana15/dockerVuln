@@ -9,6 +9,7 @@ databaseChangeLog:
               - column:
                   name: id
                   type: UUID
+                  defaultValueComputed: uuid()
                   constraints:
                     primaryKey: true
                     nullable: false
@@ -17,6 +18,9 @@ databaseChangeLog:
                   type: timestamp
                   constraints:
                     nullable: false
+              - column:
+                  name: deleted
+                  type: timestamp
               - column:
                   name: title
                   type: varchar(255)

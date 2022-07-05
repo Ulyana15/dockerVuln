@@ -10,17 +10,18 @@ databaseChangeLog:
               - column:
                   name: id
                   type: UUID
+                  defaultValueComputed: uuid()
                   constraints:
                     primaryKey: true
                     nullable: false
               - column:
                   name: created
                   type: timestamp
-#                  defaultValueComputed: 'CURRENT_TIMESTAMP'
+                  defaultValueComputed: now()
                   constraints:
                     nullable: false
               - column:
-                  name: sailed
+                  name: deleted
                   type: timestamp
               - column:
                   name: name

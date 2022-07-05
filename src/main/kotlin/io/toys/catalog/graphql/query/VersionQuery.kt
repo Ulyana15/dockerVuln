@@ -11,7 +11,7 @@ class VersionQuery : Query {
     fun getVersion() = Version()
 
     data class Version(
-        val version: String = "0.1"
+        val version: String = "0.2-jooq"
     )
 }
 
