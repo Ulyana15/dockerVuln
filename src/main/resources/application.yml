@@ -1,5 +1,16 @@
 
 spring:
+  jooq:
+#    database:
+#      name: org.jooq.meta.postgres.PostgresDatabase
+#      includes: .*
+#      input-schema: public
+#      excludes:
+#    target:
+#      base-package: io.toys.catalog
+#      output: build/generated
+    sql-dialect: postgres
+
   jpa:
     show-sql: true
   kafka:
@@ -9,12 +20,16 @@ spring:
   profiles:
     active: local
   main:
-    allow-circular-references: true
+#    allow-circular-references: true
+    banner-mode: off
   datasource:
-    url: jdbc:postgresql://${DB_HOST:localhost}:5432/core
-    username: root
-    password: root
-    driver-class-name: org.postgresql.Driver
+    hikari:
+      jdbc-url: jdbc:postgresql://${DB_HOST:localhost}:5432/core
+      driver-class-name: org.postgresql.Driver
+      password: root
+      username: root
+    type: com.zaxxer.hikari.HikariDataSource
+    url: ${spring.datasource.hikari.jdbc-url}
   cache:
     type: redis
 graphql:

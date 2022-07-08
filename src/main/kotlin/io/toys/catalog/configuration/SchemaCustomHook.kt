@@ -12,7 +12,7 @@ import kotlin.reflect.KClass
 import kotlin.reflect.KType
 
 @Configuration
-class SchemaCustomHook : SchemaGeneratorHooks {
+open class SchemaCustomHook : SchemaGeneratorHooks {
 
     private val graphqlUUIDType = GraphQLScalarType.newScalar()
         .name("UUID")

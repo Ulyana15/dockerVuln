@@ -6,7 +6,7 @@ import org.springframework.test.context.DynamicPropertyRegistry
 import org.springframework.test.context.DynamicPropertySource
 
 @SpringBootTest
-class BaseContainersTest {
+open class BaseContainersTest {
     companion object {
         private val cluster = TestContainersCluster()
 

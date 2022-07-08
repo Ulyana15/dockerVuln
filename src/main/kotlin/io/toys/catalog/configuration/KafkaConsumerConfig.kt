@@ -13,12 +13,12 @@ import org.springframework.kafka.support.serializer.JsonDeserializer
 
 @EnableKafka
 @Configuration
-class KafkaConsumerConfig(
+open class KafkaConsumerConfig(
     private val kafkaProperties: KafkaProperties
 ) {
 
     @Bean
-    fun consumerFactory(): ConsumerFactory<String, Map<String, Any>> {
+    open fun consumerFactory(): ConsumerFactory<String, Map<String, Any>> {
         val props: Map<String, Any> = mapOf(
             ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG to kafkaProperties.consumer.bootstrapServers,
             ConsumerConfig.GROUP_ID_CONFIG to kafkaProperties.consumer.groupId,
@@ -29,7 +29,7 @@ class KafkaConsumerConfig(
     }
 
     @Bean
-    fun kafkaListenerContainerFactory(): ConcurrentKafkaListenerContainerFactory<String, Map<String, Any>>? {
+    open fun kafkaListenerContainerFactory(): ConcurrentKafkaListenerContainerFactory<String, Map<String, Any>>? {
         val factory = ConcurrentKafkaListenerContainerFactory<String, Map<String, Any>>()
         factory.consumerFactory = consumerFactory()
         return factory
