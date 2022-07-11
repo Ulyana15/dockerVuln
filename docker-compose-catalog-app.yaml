@@ -1,0 +1,93 @@
+version: '3.9'
+services:
+#  catalog:
+#    build:
+#      dockerfile: DockerFile
+#      context: .
+#    image: catalog
+#    environment:
+#      DB_HOST: pg-test
+#      GRAPHQL_PLAYGROUND_ENABLED: "true"
+#    ports:
+#      - "9000:8080"
+#    depends_on:
+#      - postgres
+#      - redis
+#    networks:
+#      local:
+#      backend:
+#        aliases:
+#          - catalog-test
+  postgres:
+    image: "postgres:13.1-alpine"
+    environment:
+      POSTGRES_DB: core
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: root
+    ports:
+      - "5432:5432"
+#    volumes:
+#      - /Users/administrator/Documents/data/compouse/postgres:/var/lib/postgresql/data/
+    networks:
+      local:
+      backend:
+        aliases:
+          - pg-test
+  redis:
+    image: "redis:alpine"
+    command: redis-server
+    ports:
+      - "6379:6379"
+    #    volumes:
+    #      - /Users/administrator/Documents/data/compouse/redis/data:/var/lib/redis
+    #      - /Users/administrator/Documents/data/compouse/redis/config/redis.conf:/usr/local/etc/redis/redis.conf
+    environment:
+      - REDIS_REPLICATION_MODE=master
+    networks:
+      local:
+      backend:
+        aliases:
+          - redis-test
+#  postgres_keycloak:
+#    image: "postgres:13.1-alpine"
+##    volumes:
+##      - postgres_data:/var/lib/postgresql/data
+#    environment:
+#      POSTGRES_DB: keys
+#      POSTGRES_USER: rootKey
+#      POSTGRES_PASSWORD: rootKey
+#    ports:
+#      - "5433:5433"
+#    command: -p 5433
+#    networks:
+#      local:
+#      backend:
+#        aliases:
+#          - postgres_keycloak_test
+#  keycloak:
+#    image: quay.io/keycloak/keycloak:legacy
+#    environment:
+#      DB_PORT: 5433
+#      DB_VENDOR: POSTGRES
+#      DB_ADDR: postgres_keycloak_test
+#      DB_DATABASE: keys
+#      DB_USER: rootKey
+#      DB_SCHEMA: public
+#      DB_PASSWORD: rootKey
+#      KEYCLOAK_USER: root
+#      KEYCLOAK_PASSWORD: root
+#    ports:
+#      - "8081:8080"
+#    depends_on:
+#      - postgres_keycloak
+#    networks:
+#      local:
+#      backend:
+#        aliases:
+#          - keycloak_test
+
+networks:
+  local:
+  backend:
+    external:
+      name: network_test

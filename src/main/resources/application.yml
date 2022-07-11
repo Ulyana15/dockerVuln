@@ -1,0 +1,41 @@
+logging.level:
+    org:
+      jooq.tools.LoggerListener: DEBUG
+
+spring:
+  jooq:
+    sql-dialect: postgres
+
+  jpa:
+    show-sql: true
+  kafka:
+    consumer:
+      group-id: 100
+      bootstrap-servers: localhost:9092
+  profiles:
+    active: local
+  main:
+    banner-mode: off
+  datasource:
+    hikari:
+      jdbc-url: jdbc:postgresql://${DB_HOST:localhost}:5432/core
+      driver-class-name: org.postgresql.Driver
+      password: root
+      username: root
+    type: com.zaxxer.hikari.HikariDataSource
+    url: ${spring.datasource.hikari.jdbc-url}
+  cache:
+    type: redis
+graphql:
+  packages: io.toys.catalog
+  playground:
+    enabled: true
+
+
+#keycloak:
+#  auth-server-url: http://localhost:8081/auth/
+#  realm: ToysApp
+#  resource: login-app
+#  principal-attribute: preferred_username
+
+#  public-client: true

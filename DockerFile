@@ -1,0 +1,12 @@
+FROM gradle:latest as build
+COPY --chown=gradle:gradle . /home/gradle/src
+WORKDIR /home/gradle/src
+
+RUN gradle bootJar
+
+FROM openjdk:17-alpine
+EXPOSE 8080
+RUN mkdir /runner
+COPY --from=build /home/gradle/src/build/libs/*.jar /runner/run.jar
+
+ENTRYPOINT ["java", "-jar", "/runner/run.jar"]
