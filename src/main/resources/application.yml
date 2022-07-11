@@ -1,14 +1,9 @@
+logging.level:
+    org:
+      jooq.tools.LoggerListener: DEBUG
 
 spring:
   jooq:
-#    database:
-#      name: org.jooq.meta.postgres.PostgresDatabase
-#      includes: .*
-#      input-schema: public
-#      excludes:
-#    target:
-#      base-package: io.toys.catalog
-#      output: build/generated
     sql-dialect: postgres
 
   jpa:
@@ -20,7 +15,6 @@ spring:
   profiles:
     active: local
   main:
-#    allow-circular-references: true
     banner-mode: off
   datasource:
     hikari:

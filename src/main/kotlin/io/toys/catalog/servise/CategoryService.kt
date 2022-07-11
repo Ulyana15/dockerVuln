@@ -10,7 +10,7 @@ class CategoryService(
 ) {
 
     //    fun addCategory(category: io.toys.generated.tables.pojos.Categories): MutableList<io.toys.generated.tables.pojos.Categories> = categoryRepository.insert(category)
-    fun get(): List<Category> = categoryRepository.select()
+    fun get(): List<Category> = categoryRepository.selectList()
 
     fun add(category: Category): MutableList<Category> = categoryRepository.insert(category)
 

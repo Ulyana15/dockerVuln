@@ -1,5 +1,9 @@
 package io.toys.catalog.model.enums
 
-enum class Male {
-    MAN, WOMAN, UNISEX
+import org.jooq.EnumType
+
+enum class Male: EnumType {
+    MAN, WOMAN, UNISEX;
+    override fun getLiteral(): String = name
+    override fun getName(): String = javaClass.simpleName
 }

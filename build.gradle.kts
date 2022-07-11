@@ -90,12 +90,12 @@ jooq {
                         excludes = "databasechangelog | databasechangeloglock"
                     }
                     generate.apply {
-                        isPojos = true
+                        isPojos = false
                         isSpringAnnotations = true
                         isGlobalCatalogReferences = true
                         isJavaTimeTypes = true
                         isPojosToString = false
-                        isRecords = false
+                        isRecords = true
                         isPojosAsKotlinDataClasses = true
                     }
                     target.apply {

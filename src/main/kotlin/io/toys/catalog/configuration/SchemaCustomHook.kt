@@ -20,7 +20,11 @@ open class SchemaCustomHook : SchemaGeneratorHooks {
         .coercing(object : Coercing<UUID, String> {
             override fun serialize(dataFetcherResult: Any): String = dataFetcherResult.toString()
             override fun parseValue(input: Any): UUID {
-                val str = (input as? StringValue)?.value
+                val str = when(input) {
+                    is String -> input
+                    is StringValue -> input.value
+                    else -> error("is not string value")
+                }
                 return UUID.fromString(str)
             }
             override fun parseLiteral(input: Any): UUID = UUID.fromString(serialize(input))

@@ -1,17 +1,15 @@
 package io.toys.catalog.model.pojo
 
 import com.expediagroup.graphql.generator.annotations.GraphQLIgnore
-import io.toys.catalog.model.base.DBEntity
+import java.time.LocalDateTime
 import java.util.UUID
 
 data class Category(
-    var title: String? = null,
+    var id: UUID? = null,
+    var created: LocalDateTime? = LocalDateTime.now(),
     @GraphQLIgnore
-    var adverts: List<Advert>? = listOf(),
+    var deleted: LocalDateTime? = null,
+    var title: String? = null,
+    var adverts: List<UUID>? = mutableListOf(),
     var description: String? = null
-) : DBEntity() {
-
-    constructor(uuid: String): this() {
-        id = UUID.fromString(uuid)
-    }
-}
+)
