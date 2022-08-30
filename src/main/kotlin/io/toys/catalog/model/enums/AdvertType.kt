@@ -1,5 +1,9 @@
 package io.toys.catalog.model.enums
 
-enum class AdvertType {
-    DRAFT, PUBLISH, EXPIRE, CLOSE
+import org.jooq.EnumType
+
+enum class AdvertType: EnumType {
+    DRAFT, PUBLISH, EXPIRE, CLOSE;
+    override fun getLiteral(): String = name
+    override fun getName(): String = javaClass.simpleName
 }
