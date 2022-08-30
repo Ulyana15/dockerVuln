@@ -1,6 +1,6 @@
 databaseChangeLog:
   - changeSet:
-      id: 2022-06-05 create adverts table
+      id: 2022-06-05 createBatch adverts table
       author: Mikhail Cherepanov
       changes:
         - createTable:

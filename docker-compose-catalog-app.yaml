@@ -48,43 +48,6 @@ services:
       backend:
         aliases:
           - redis-test
-#  postgres_keycloak:
-#    image: "postgres:13.1-alpine"
-##    volumes:
-##      - postgres_data:/var/lib/postgresql/data
-#    environment:
-#      POSTGRES_DB: keys
-#      POSTGRES_USER: rootKey
-#      POSTGRES_PASSWORD: rootKey
-#    ports:
-#      - "5433:5433"
-#    command: -p 5433
-#    networks:
-#      local:
-#      backend:
-#        aliases:
-#          - postgres_keycloak_test
-#  keycloak:
-#    image: quay.io/keycloak/keycloak:legacy
-#    environment:
-#      DB_PORT: 5433
-#      DB_VENDOR: POSTGRES
-#      DB_ADDR: postgres_keycloak_test
-#      DB_DATABASE: keys
-#      DB_USER: rootKey
-#      DB_SCHEMA: public
-#      DB_PASSWORD: rootKey
-#      KEYCLOAK_USER: root
-#      KEYCLOAK_PASSWORD: root
-#    ports:
-#      - "8081:8080"
-#    depends_on:
-#      - postgres_keycloak
-#    networks:
-#      local:
-#      backend:
-#        aliases:
-#          - keycloak_test
 
 networks:
   local:

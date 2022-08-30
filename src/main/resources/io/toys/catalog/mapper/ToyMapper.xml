@@ -10,10 +10,11 @@
         <result property="manufacture" column="manufacture"/>
         <result property="male" column="male"/>
         <result property="condition" column="condition"/>
+        <result property="advertId" column="advert_id" typeHandler="io.toys.catalog.utils.UUIDTypeHandler"/>
 
     </resultMap>
 
-    <select id="getFilteredList" resultMap="list" parameterType="map">
+    <select id="getList" resultMap="list" parameterType="map">
         SELECT
             t.id,
             t.created,
@@ -21,12 +22,14 @@
             t.name,
             t.manufacture,
             t.male,
-            t.condition
+            t.condition,
+            t.advert_id
 
         FROM toys t
+        WHERE t.deleted IS NULL
     </select>
 
-    <insert id="addToyList" parameterType="java.util.List">
+    <insert id="addBatch" parameterType="java.util.List">
         INSERT INTO toys (name, manufacture, male, condition, advert_id) VALUES
             <foreach collection="list" item="toy" index="index" separator=",">
             (
@@ -34,8 +37,16 @@
                  #{toy.manufacture},
                  #{toy.male},
                  #{toy.condition},
-                 #{toy.advert.id, typeHandler=io.toys.catalog.utils.UUIDTypeHandler}
+                 #{toy.advertId, typeHandler=io.toys.catalog.utils.UUIDTypeHandler}
             )
             </foreach>
     </insert>
+
+    <update id="deleteBatch" parameterType="java.util.List">
+        UPDATE toys
+        SET deleted = now()
+        WHERE id IN <foreach collection="ids" item="id" index="index" separator="," open="(" close=")">#{id, typeHandler=io.toys.catalog.utils.UUIDTypeHandler}</foreach>
+    </update>
+
+
 </mapper>

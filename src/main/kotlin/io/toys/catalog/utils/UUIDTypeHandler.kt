@@ -13,7 +13,7 @@ import java.util.UUID
 @MappedTypes(UUID::class)
 class UUIDTypeHandler : TypeHandler<UUID?> {
     @Throws(SQLException::class)
-    override fun setParameter(ps: PreparedStatement, i: Int, parameter: UUID?, jdbcType: JdbcType) {
+    override fun setParameter(ps: PreparedStatement, i: Int, parameter: UUID?, jdbcType: JdbcType?) {
         if (parameter == null) {
             ps.setObject(i, null, Types.OTHER)
         } else {
@@ -36,13 +36,15 @@ class UUIDTypeHandler : TypeHandler<UUID?> {
         return toUUID(cs.getString(columnIndex))
     }
 
+    private fun toUUID(value: String?): UUID? {
+        if (value.isNullOrEmpty().not()) {
+            return UUID.fromString(value)
+        }
+        return null
+    }
+
     companion object {
         //        private val LOG: Logger = LoggerFactory.getLogger(UuidTypeHandler::class.java)
-        private fun toUUID(value: String?): UUID? {
-            if (value.isNullOrEmpty().not()) {
-                return UUID.fromString(value)
-            }
-            return null
-        }
+
     }
 }

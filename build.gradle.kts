@@ -26,7 +26,7 @@ repositories {
 dependencies {
     val springBootVersion = "2.7.0"
     implementation("org.springframework.boot:spring-boot-starter-actuator:$springBootVersion")
-//    implementation("org.springframework.boot:spring-boot-starter-data-jpa:$springBootVersion")
+    implementation("org.springframework.boot:spring-boot-starter-web:$springBootVersion")
 //    implementation("org.springframework.boot:spring-boot-starter-security:$springBootVersion")
 //    implementation("org.keycloak:keycloak-spring-boot-starter:18.0.0")
     //ibatis
@@ -36,7 +36,8 @@ dependencies {
     //kafka
     implementation("org.springframework.kafka:spring-kafka:2.8.6")
 
-    implementation("com.expediagroup:graphql-kotlin-spring-server:5.4.1")
+    implementation("io.github.microutils:kotlin-logging-jvm:2.1.20")
+
     implementation("com.fasterxml.jackson.module:jackson-module-kotlin")
     implementation("org.jetbrains.kotlin:kotlin-reflect")
     implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8")

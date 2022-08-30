@@ -2,25 +2,57 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="io.toys.catalog.mapper.AdvertMapper">
 
-    <resultMap id="list" type="io.toys.catalog.model.pojo.Advert">
+    <resultMap id="advert" type="io.toys.catalog.model.pojo.Advert">
         <id property="id" column="id" typeHandler="io.toys.catalog.utils.UUIDTypeHandler"/>
-        <result property="title" column="title"/>
         <result property="created" column="created"/>
         <result property="deleted" column="deleted"/>
+        <result property="title" column="title"/>
+        <result property="description" column="description"/>
+        <result property="type" column="type"/>
+        <result property="categoryId" column="category_id" typeHandler="io.toys.catalog.utils.UUIDTypeHandler"/>
     </resultMap>
-
-    <select id="getListByFilter" resultMap="list" parameterType="map">
+    
+    <sql id="baseSelect">
         SELECT
             a.id,
             a.title,
             a.created,
-            a.deleted
+            a.deleted,
+            a.type,
+            a.description,
+            a.category_id
         FROM adverts a
+    </sql>
+
+    <select id="getList" resultMap="advert" parameterType="map">
+        <include refid="baseSelect"></include>
+        WHERE a.deleted IS NULL
     </select>
 
-    <insert id="addAdvert" useGeneratedKeys="true" keyColumn="id" keyProperty="id">
-        INSERT INTO adverts (id, title, description, type) VALUES (gen_random_uuid(), #{title}, #{description}, #{type})
+    <select id="getById" resultMap="advert" parameterType="map">
+        <include refid="baseSelect"></include>
+        WHERE a.id = #{id}
+    </select>
+
+    <insert id="addAdvert">
+        INSERT INTO adverts (title, description, type, category_id) VALUES (#{title}, #{description}, #{type}, #{categoryId})
     </insert>
 
+    <update id="update">
+        UPDATE adverts
+        SET
+            title = #{title},
+            description = #{description},
+            type = #{type},
+            category_id = #{categoryId}
+        WHERE
+            deleted IS NULL AND
+            id = #{id}
+    </update>
+
+
+    <update id="delete">
+        UPDATE adverts SET deleted = now() WHERE id = #{id}
+    </update>
 </mapper>
 

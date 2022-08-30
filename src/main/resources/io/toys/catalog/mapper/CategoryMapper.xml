@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="io.toys.catalog.mapper.CategoryMapper">
+
+    <resultMap id="category" type="io.toys.catalog.model.pojo.Category">
+        <id property="id" column="id" typeHandler="io.toys.catalog.utils.UUIDTypeHandler"/>
+        <result property="created" column="created"/>
+        <result property="deleted" column="deleted"/>
+        <result property="title" column="title"/>
+        <result property="description" column="description"/>
+
+    </resultMap>
+
+    <select id="getList" resultMap="category" parameterType="map">
+        SELECT
+            c.id,
+            c.created,
+            c.deleted,
+            c.title,
+            c.description
+
+        FROM categories c
+        WHERE
+            c.deleted IS NULL
+    </select>
+
+    <select id="getById" resultMap="category">
+        SELECT
+            c.id,
+            c.created,
+            c.deleted,
+            c.title,
+            c.description
+
+        FROM categories c
+        WHERE
+            c.id = #{id, typeHandler=io.toys.catalog.utils.UUIDTypeHandler}
+    </select>
+
+
+    <update id="delete">
+        UPDATE categories SET deleted = now() WHERE id=#{id}
+    </update>
+
+
+
+</mapper>

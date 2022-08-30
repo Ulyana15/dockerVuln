@@ -6,19 +6,13 @@ spring:
       bootstrap-servers: localhost:9092
   profiles:
     active: local
-  main:
-    allow-circular-references: true
   datasource:
     url: jdbc:postgresql://${DB_HOST:localhost}:5432/core
     username: root
     password: root
     driver-class-name: org.postgresql.Driver
   cache:
-    type: redis
-graphql:
-  packages: io.toys.catalog
-  playground:
-    enabled: true
+    type: simple
 
 
 #keycloak:
