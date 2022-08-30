@@ -10,49 +10,67 @@
         <result property="description" column="description"/>
         <result property="type" column="type"/>
         <result property="categoryId" column="category_id" typeHandler="io.toys.catalog.utils.UUIDTypeHandler"/>
+        <collection property="items" ofType="io.toys.catalog.model.pojo.Toy">
+            <id property="id" column="id" typeHandler="io.toys.catalog.utils.UUIDTypeHandler"/>
+            <result property="name" column="name"/>
+            <result property="male" column="male"/>
+            <result property="condition" column="condition"/>
+        </collection>
     </resultMap>
-    
-    <sql id="baseSelect">
-        SELECT
-            a.id,
-            a.title,
-            a.created,
-            a.deleted,
-            a.type,
-            a.description,
-            a.category_id
-        FROM adverts a
-    </sql>
 
     <select id="getList" resultMap="advert" parameterType="map">
-        <include refid="baseSelect"></include>
-        WHERE a.deleted IS NULL
+        SELECT a.id,
+               a.title,
+               a.created,
+               a.type,
+               t.id,
+               t.name,
+               t.male,
+               t.condition
+        FROM adverts a
+        LEFT JOIN toys t ON a.id = t.advert_id
+        WHERE
+            a.deleted IS NULL AND
+            t.deleted IS NULL
     </select>
 
     <select id="getById" resultMap="advert" parameterType="map">
-        <include refid="baseSelect"></include>
-        WHERE a.id = #{id}
+        SELECT a.id,
+               a.title,
+               a.created,
+               a.deleted,
+               a.type,
+               a.description,
+               a.category_id,
+               t.id,
+               t.name,
+               t.male,
+               t.condition
+        FROM adverts a
+        LEFT JOIN toys t ON a.id = t.advert_id
+        WHERE  a.id = #{id}
     </select>
 
     <insert id="addAdvert">
-        INSERT INTO adverts (title, description, type, category_id) VALUES (#{title}, #{description}, #{type}, #{categoryId})
+        INSERT INTO adverts (title, description, type, category_id)
+        VALUES (#{title}, #{description}, #{type}, #{categoryId})
     </insert>
 
     <update id="update">
         UPDATE adverts
-        SET
-            title = #{title},
+        SET title       = #{title},
             description = #{description},
-            type = #{type},
+            type        = #{type},
             category_id = #{categoryId}
-        WHERE
-            deleted IS NULL AND
-            id = #{id}
+        WHERE deleted IS NULL
+          AND id = #{id}
     </update>
 
 
     <update id="delete">
-        UPDATE adverts SET deleted = now() WHERE id = #{id}
+        UPDATE adverts
+        SET deleted = now()
+        WHERE id = #{id}
     </update>
 </mapper>
 
