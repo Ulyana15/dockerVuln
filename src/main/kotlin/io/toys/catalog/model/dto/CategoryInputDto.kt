@@ -1,9 +1,9 @@
 package io.toys.catalog.model.dto
 
-import io.toys.catalog.model.pojo.Advert
+import java.util.UUID
 
 data class CategoryInputDto(
     var title: String? = null,
-//    var adverts: List<Advert>? = listOf(),
+    var parentId: UUID? = null,
     var description: String? = null
 )

@@ -1,6 +1,6 @@
 databaseChangeLog:
   - changeSet:
-      id: 2022-06-05 createBatch adverts table
+      id: 2022-06-05 create adverts table
       author: Mikhail Cherepanov
       changes:
         - createTable:
@@ -30,6 +30,13 @@ databaseChangeLog:
                   type: varchar(255)
                   constraints:
                     nullable: false
+              - column:
+                  name: parent_id
+                  type: UUID
+                  constraints:
+                    nullable: true
+                    foreignKeyName: fk_parent_category
+                    references: categories(id)
               - column:
                   name: description
                   type: varchar(2048)

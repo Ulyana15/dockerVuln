@@ -11,15 +11,12 @@ import org.springframework.beans.factory.annotation.Autowired
 
 class AdvertTest(
     @Autowired private val advertService: AdvertService,
-    @Autowired private val categoryService: CategoryService
 ) : BaseContainersTest() {
 
     @Test
     fun successCase() {
-        // create category
-        val categoryInput = DefaultObjects.categories.random()
-        categoryService.create(categoryInput)
-        val category = categoryService.getList().first()
+        val tree = categoryService.getCategoryTree()
+        val category = tree.subCategories.first().subCategories.first()
 
         // create adv
         val advertInput = DefaultObjects.adverts.first().apply { this.categoryId = category.id }

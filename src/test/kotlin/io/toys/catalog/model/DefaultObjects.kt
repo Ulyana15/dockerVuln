@@ -10,10 +10,16 @@ import io.toys.catalog.model.pojo.Toy
 object DefaultObjects {
 
     val categories = mutableListOf(
-        CategoryInputDto(
+        Category(
+            title = "Toys"
+        ),
+        Category(
             title = "Cars"
         ),
-        CategoryInputDto(
+        Category(
+            title = "Houses"
+        ),
+        Category(
             title = "Other"
         )
     )

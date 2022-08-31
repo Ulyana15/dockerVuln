@@ -1,0 +1,9 @@
+-- INSERT INTO categories (id, created, deleted, title, parent_id, description)
+-- VALUES ('90496ec3-7ca9-4263-99af-92ead868339e', now(), null, 'toys', null, null),
+--        ('cd4fd57e-d0e8-4d77-bea1-c1a2ba089e24', now(), null, 'cars', '90496ec3-7ca9-4263-99af-92ead868339e', null),
+--        ('bf3a2b3e-0f9d-48b3-8719-2095e5594dc9', now(), null, 'dolls', '90496ec3-7ca9-4263-99af-92ead868339e', null),
+--        ('ba8f9984-dacc-4c71-8014-ae0d347f5f63', now(), null, 'other', '90496ec3-7ca9-4263-99af-92ead868339e', null),
+--        (gen_random_uuid(), now(), null, 'inertia', 'cd4fd57e-d0e8-4d77-bea1-c1a2ba089e24', null),
+--        (gen_random_uuid(), now(), null, 'barby', 'bf3a2b3e-0f9d-48b3-8719-2095e5594dc9', null),
+--        (gen_random_uuid(), now(), null, 'hot whiles', 'cd4fd57e-d0e8-4d77-bea1-c1a2ba089e24', null),
+--        (gen_random_uuid(), now(), null, 'houses', 'ba8f9984-dacc-4c71-8014-ae0d347f5f63', null)

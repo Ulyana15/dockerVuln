@@ -1,6 +1,8 @@
 package io.toys.catalog.api
 
 import io.toys.catalog.model.dto.CategoryInputDto
+import io.toys.catalog.model.filters.CategoryFilter
+import io.toys.catalog.model.pojo.Category
 import io.toys.catalog.servise.CategoryService
 import org.springframework.web.bind.annotation.DeleteMapping
 import org.springframework.web.bind.annotation.GetMapping
@@ -18,11 +20,20 @@ class CategoryApi(
 ) {
 
     @GetMapping
-    fun getList() = categoryService.getList()
+    fun getList() = categoryService.getList(CategoryFilter())
+
+    @GetMapping("/tree")
+    fun getTree() = categoryService.getCategoryTree()
 
     @PostMapping
-    fun create(@RequestBody body: CategoryInputDto) = categoryService.create(body)
+    fun create(@RequestBody body: CategoryInputDto) = categoryService.create(body.toCategory())
 
     @DeleteMapping("/{uuid}")
     fun delete(@PathVariable uuid: UUID) = categoryService.delete(uuid)
+
+    private fun CategoryInputDto.toCategory() = Category(
+        title = this.title,
+        parentId = this.parentId,
+        description = this.description
+    )
 }
